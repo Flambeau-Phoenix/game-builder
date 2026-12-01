@@ -9,8 +9,11 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
-      - run: npm ci
+          node-version: 24
+      - name: Check the tag is the plugin's version
+        run: |
+          version=$(node -p "require('./.ohmygame-plugin/plugin.json').version")
+          if [ "$GITHUB_REF_NAME" != "v$version" ]; then echo "::error::The tag $GITHUB_REF_NAME isn't v$version, the plugin's version"; exit 1; fi
       - run: npm test
       - run: npm run check
       - name: Zip
