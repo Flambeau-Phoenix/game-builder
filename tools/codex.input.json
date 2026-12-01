@@ -1,0 +1,20 @@
+{
+  "type": "object",
+  "properties": {
+    "op": { "type": "string", "enum": ["add", "get", "search", "list", "unlock", "lock", "ref", "remove", "stats", "serialize", "deserialize", "fromItem", "fromRecipe", "export"], "default": "list" },
+    "format": { "type": "string", "enum": ["json", "csv", "tsv", "markdown", "typescript", "yaml", "sql", "json-schema"] },
+    "codex": { "type": ["string", "object"] },
+    "entries": { "type": "array" },
+    "entry": { "type": "object" },
+    "id": { "type": "string" },
+    "from": { "type": "string" },
+    "to": { "type": "string" },
+    "query": { "type": "string" },
+    "type": { "type": "string" },
+    "tag": { "type": "string" },
+    "unlockedOnly": { "type": "boolean" },
+    "item": { "type": "object" },
+    "recipe": { "type": "object" },
+    "json": { "type": "string" }
+  }
+}

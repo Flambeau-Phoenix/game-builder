@@ -1,0 +1,36 @@
+{
+  "type": "object",
+  "properties": {
+    "recipeId": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "stationId": {
+      "type": "string"
+    },
+    "requiredStationTier": {
+      "type": "number"
+    },
+    "requiredPlayerTier": {
+      "type": "number"
+    },
+    "craftTimeSec": {
+      "type": "number"
+    },
+    "inputs": {
+      "type": "array"
+    },
+    "outputItemId": {
+      "type": "string"
+    },
+    "outputQty": {
+      "type": "number"
+    },
+    "bundleName": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

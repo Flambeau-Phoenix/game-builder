@@ -1,0 +1,20 @@
+{
+  "type": "object",
+  "properties": {
+    "op": { "type": "string", "enum": ["item", "npc", "name", "balance", "gear"], "default": "item" },
+    "seed": {},
+    "count": { "type": "number", "default": 1 },
+    "format": { "type": "string", "enum": ["json", "csv", "tsv", "markdown", "typescript", "yaml", "sql", "json-schema"], "default": "json" },
+    "index": { "type": "number" },
+    "culture": { "type": "string" },
+    "naming": { "type": "string", "enum": ["item", "npc", "place"] },
+    "params": { "type": "object" },
+    "curveOverrides": { "type": "object" },
+    "autoFit": { "type": "boolean" },
+    "autoFitLevel": { "type": "number" },
+    "level": { "type": "number" },
+    "slot": { "type": "string" },
+    "rarity": { "type": "string" },
+    "maxLevel": { "type": "number" }
+  }
+}

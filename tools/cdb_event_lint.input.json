@@ -1,0 +1,15 @@
+{
+  "type": "object",
+  "properties": {
+    "events": {
+      "type": "array"
+    },
+    "telemetryEvents": {
+      "type": "object"
+    },
+    "bundleName": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

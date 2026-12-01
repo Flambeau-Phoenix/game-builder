@@ -1,0 +1,36 @@
+{
+  "type": "object",
+  "properties": {
+    "levelId": {
+      "type": "string"
+    },
+    "poolId": {
+      "type": "string"
+    },
+    "threatBudget": {
+      "type": "number"
+    },
+    "expectedPlayerDps": {
+      "type": "number"
+    },
+    "waveCount": {
+      "type": "number"
+    },
+    "level": {
+      "type": "object"
+    },
+    "pool": {
+      "type": "object"
+    },
+    "bestiary": {
+      "type": "object"
+    },
+    "ir": {
+      "type": "object"
+    },
+    "bundleName": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

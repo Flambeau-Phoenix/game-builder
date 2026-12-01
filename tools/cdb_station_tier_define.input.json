@@ -1,0 +1,30 @@
+{
+  "type": "object",
+  "properties": {
+    "stationId": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "maxStationTier": {
+      "type": "number"
+    },
+    "masteryAlpha": {
+      "type": "number"
+    },
+    "catchUpBeta": {
+      "type": "number"
+    },
+    "hardCapMultiplier": {
+      "type": "number"
+    },
+    "tierMultipliers": {
+      "type": "array"
+    },
+    "bundleName": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

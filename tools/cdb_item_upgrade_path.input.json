@@ -1,0 +1,39 @@
+{
+  "type": "object",
+  "properties": {
+    "itemId": {
+      "type": "string"
+    },
+    "item": {
+      "type": "object"
+    },
+    "maxUpgradeLevel": {
+      "type": "number"
+    },
+    "maxLevel": {
+      "type": "number"
+    },
+    "statGrowthPerLevel": {
+      "type": "number"
+    },
+    "statGrowthExponent": {
+      "type": "number"
+    },
+    "baseUpgradeCost": {
+      "type": "number"
+    },
+    "costGrowthFactor": {
+      "type": "number"
+    },
+    "basePower": {
+      "type": "number"
+    },
+    "costResId": {
+      "type": "string"
+    },
+    "bundleName": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

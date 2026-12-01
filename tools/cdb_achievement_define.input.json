@@ -1,0 +1,27 @@
+{
+  "type": "object",
+  "properties": {
+    "achievementId": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "triggerType": {
+      "type": "string"
+    },
+    "targetId": {
+      "type": "string"
+    },
+    "targetValue": {
+      "type": "number"
+    },
+    "rewardId": {
+      "type": "string"
+    },
+    "bundleName": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

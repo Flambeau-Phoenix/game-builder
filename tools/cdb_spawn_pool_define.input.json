@@ -1,0 +1,18 @@
+{
+  "type": "object",
+  "properties": {
+    "poolId": {
+      "type": "string"
+    },
+    "biomeTags": {
+      "type": "array"
+    },
+    "entries": {
+      "type": "array"
+    },
+    "bundleName": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

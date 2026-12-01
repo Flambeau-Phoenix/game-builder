@@ -1,0 +1,8 @@
+{
+  "plugin.name": "游戏构建器",
+  "plugin.description": "游戏无关的游戏设计构建器：物品锻造、制作大厅、图鉴、平衡、动作门、脚手架、设计包模板、类型指南。",
+  "panel.title": "游戏构建器",
+  "command.open": "打开游戏构建器",
+  "command.scaffold-write": "写入脚手架包（游戏构建器）",
+  "command.export-data": "导出数据（游戏构建器）"
+}

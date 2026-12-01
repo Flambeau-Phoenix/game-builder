@@ -1,0 +1,21 @@
+{
+  "type": "object",
+  "properties": {
+    "saveId": {
+      "type": "string"
+    },
+    "samplePayload": {
+      "type": "object"
+    },
+    "schemas": {
+      "type": "array"
+    },
+    "saveSchemas": {
+      "type": "object"
+    },
+    "bundleName": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

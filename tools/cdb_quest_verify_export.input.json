@@ -1,0 +1,24 @@
+{
+  "type": "object",
+  "properties": {
+    "questId": {
+      "type": "string"
+    },
+    "quests": {
+      "type": "object"
+    },
+    "npcs": {
+      "type": "object"
+    },
+    "items": {
+      "type": "object"
+    },
+    "recipes": {
+      "type": "object"
+    },
+    "bundleName": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,30 @@
+{
+  "type": "object",
+  "properties": {
+    "category": {
+      "type": "string"
+    },
+    "rarity": {
+      "type": "string"
+    },
+    "minTier": {
+      "type": "number"
+    },
+    "maxTier": {
+      "type": "number"
+    },
+    "nameContains": {
+      "type": "string"
+    },
+    "items": {
+      "type": "array"
+    },
+    "registry": {
+      "type": "array"
+    },
+    "bundleName": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

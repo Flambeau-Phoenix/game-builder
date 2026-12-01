@@ -1,0 +1,12 @@
+{
+  "type": "object",
+  "properties": {
+    "action": { "type": "string", "enum": ["list", "write"], "default": "write" },
+    "seed": { "type": "number" },
+    "genreIndex": { "type": "number" },
+    "out": { "type": "string" },
+    "enableRapier": { "type": "boolean" },
+    "enableWaves": { "type": "boolean" },
+    "enableLoot": { "type": "boolean" }
+  }
+}

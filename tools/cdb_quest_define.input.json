@@ -1,0 +1,30 @@
+{
+  "type": "object",
+  "properties": {
+    "questId": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "giverNpcId": {
+      "type": "string"
+    },
+    "prerequisiteQuestIds": {
+      "type": "array"
+    },
+    "stages": {
+      "type": "array"
+    },
+    "rewards": {
+      "type": "array"
+    },
+    "branchConditions": {
+      "type": "array"
+    },
+    "bundleName": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

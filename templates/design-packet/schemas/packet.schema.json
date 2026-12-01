@@ -1,0 +1,152 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ohmygame.dev/schemas/ugdp/v1/packet.schema.json",
+  "title": "Universal Game Design Packet (UGDP) Validation Schema",
+  "description": "Validates document frontmatter, deterministic UGDP ID patterns, and structured YAML/JSON specification blocks across the packet.",
+  "type": "object",
+  "$defs": {
+    "docIdPattern": {
+      "type": "string",
+      "pattern": "^DOC-(AGENTS|0[0-8])$"
+    },
+    "ugdpIdPattern": {
+      "type": "string",
+      "pattern": "^(PIL|NG|LOOP|STATE|WIN|LOSS|SYS|ACT|ENT|CMP|RES|NODE|MOD|WLD|BEAT|UI|FX|AST|LCK)-[0-9]{2,3}$"
+    },
+    "semverPattern": {
+      "type": "string",
+      "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)$"
+    },
+    "actorPattern": {
+      "type": "string",
+      "pattern": "^(human|agent):[a-zA-Z0-9_-]+$"
+    },
+    "frontmatter": {
+      "type": "object",
+      "required": [
+        "doc_id",
+        "version",
+        "status",
+        "depends_on",
+        "last_updated_by",
+        "extension_tags"
+      ],
+      "properties": {
+        "doc_id": { "$ref": "#/$defs/docIdPattern" },
+        "version": { "$ref": "#/$defs/semverPattern" },
+        "status": {
+          "type": "string",
+          "enum": ["draft", "expanding", "locked"]
+        },
+        "depends_on": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/docIdPattern" },
+          "uniqueItems": true
+        },
+        "last_updated_by": { "$ref": "#/$defs/actorPattern" },
+        "extension_tags": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "tuningParameter": {
+      "type": "object",
+      "required": ["type", "default", "unit", "description"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["float", "int", "bool", "string", "vec2", "vec3"]
+        },
+        "default": {},
+        "min": { "type": "number" },
+        "max": { "type": "number" },
+        "unit": { "type": "string" },
+        "description": { "type": "string", "minLength": 5 }
+      },
+      "additionalProperties": false
+    },
+    "entityArchetypeSpec": {
+      "type": "object",
+      "required": ["name", "tags", "lifecycle_states", "components"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "tags": {
+          "type": "array",
+          "items": { "type": "string" },
+          "minItems": 1
+        },
+        "lifecycle_states": {
+          "type": "array",
+          "items": { "type": "string" },
+          "minItems": 1
+        },
+        "components": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^CMP-[0-9]{2,3}$"
+          },
+          "additionalProperties": {
+            "type": "object"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "assetGenerationSpec": {
+      "type": "object",
+      "required": ["file_path", "procedural_fallback", "canvas_ai_prompt"],
+      "properties": {
+        "file_path": {
+          "type": "string",
+          "pattern": "^assets/[a-z0-9_/-]+\\.(png|jpg|webp|svg|glb|gltf|wav|ogg|mp3|json)$"
+        },
+        "procedural_fallback": {
+          "type": "object",
+          "minProperties": 1
+        },
+        "canvas_ai_prompt": {
+          "type": "string",
+          "minLength": 15
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "required": ["frontmatter"],
+  "properties": {
+    "frontmatter": { "$ref": "#/$defs/frontmatter" },
+    "referenced_ids": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/ugdpIdPattern" }
+    },
+    "tuning_blocks": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^tuning_SYS_[0-9]{2,3}$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": { "$ref": "#/$defs/tuningParameter" }
+      }
+    },
+    "entity_archetypes": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^ENT-[0-9]{2,3}$"
+      },
+      "additionalProperties": { "$ref": "#/$defs/entityArchetypeSpec" }
+    },
+    "asset_generation_specs": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^AST-[0-9]{2,3}$"
+      },
+      "additionalProperties": { "$ref": "#/$defs/assetGenerationSpec" }
+    }
+  },
+  "additionalProperties": true
+}

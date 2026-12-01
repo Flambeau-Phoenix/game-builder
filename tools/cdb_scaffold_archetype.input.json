@@ -1,0 +1,12 @@
+{
+  "type": "object",
+  "properties": {
+    "archetype": {
+      "type": "string"
+    },
+    "bundleName": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

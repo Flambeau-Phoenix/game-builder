@@ -1,0 +1,18 @@
+{
+  "type": "object",
+  "properties": {
+    "locId": {
+      "type": "string"
+    },
+    "key": {
+      "type": "string"
+    },
+    "translations": {
+      "type": "object"
+    },
+    "bundleName": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

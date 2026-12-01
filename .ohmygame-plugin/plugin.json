@@ -1,0 +1,105 @@
+{
+  "$schema": "https://www.ohmygame.ai/schema/plugin-2.json",
+  "id": "flambeau-phoenix/game-builder",
+  "name": "Game Builder",
+  "displayName": "%plugin.name%",
+  "description": "%plugin.description%",
+  "version": "1.2.0",
+  "engines": { "ohmygame-api": "^2.37.0" },
+  "icon": "./assets/icon.svg",
+  "categories": ["design", "workflow"],
+  "keywords": ["game", "builder", "forge", "crafting", "codex", "balance", "scaffold"],
+  "longDescription": "Game-agnostic game design builder: Item Forge, Crafting Hall, Codex, Balance Table/Model, Action Doors, scaffolding, design packet templates, and genre guides.",
+  "appliesTo": ["web-game", "general"],
+  "projectFiles": ["./game-builder/"],
+  "entrypoints": { "native": "./native/index.mjs" },
+  "capabilities": {
+    "composer": true,
+    "native": true,
+    "project.files": "write"
+  },
+  "ui": { "major": 1, "accent": "#FF5500" },
+  "configuration": {
+    "defaultSeed": {
+      "type": "text",
+      "title": "Default seed",
+      "description": "Seed used when the person leaves seed blank. Mulberry32 only, never Math.random.",
+      "default": "1337420"
+    },
+    "scaffoldSubfolder": {
+      "type": "text",
+      "title": "Scaffold output folder",
+      "description": "Project-relative folder scaffold packs are written to.",
+      "default": "game-builder/scaffold"
+    }
+  },
+  "contributes": {
+    "skills": "./skills/",
+    "instructions": "Game-agnostic design builder. Prefer Item Forge, Crafting, Codex, Balance, Action Doors, Scaffold tools. Use Mulberry32 only.",
+    "panels": [
+      {
+        "id": "main",
+        "title": "%panel.title%",
+        "entry": "./panels/index.html",
+        "area": "right",
+        "icon": "./assets/icon.svg"
+      }
+    ],
+    "commands": [
+      {
+        "id": "open",
+        "title": "%command.open%",
+        "slots": [{ "slot": "project.menu" }],
+        "run": { "openPanel": "main" }
+      },
+      {
+        "id": "scaffold-write",
+        "title": "%command.scaffold-write%",
+        "slots": [{ "slot": "composer.slash" }],
+        "run": { "native": "scaffoldWrite" }
+      },
+      {
+        "id": "export-data",
+        "title": "%command.export-data%",
+        "slots": [{ "slot": "composer.slash" }],
+        "run": { "native": "exportDataRun" }
+      }
+    ],
+    "tools": [
+      { "name": "item_forge", "description": "Generate items, NPCs, names, balance tables, or Greek-myth gear.", "input": "./tools/item_forge.input.json" },
+      { "name": "crafting", "description": "Crafting Hall: recipes, materials, XP, discovery, gathering.", "input": "./tools/crafting.input.json" },
+      { "name": "codex", "description": "Codex encyclopedia entries, search, cross-refs, serialization.", "input": "./tools/codex.input.json" },
+      { "name": "balance_table", "description": "Level-by-level balance table with TTK/TTD and diagnostics.", "input": "./tools/balance_table.input.json" },
+      { "name": "balance_model", "description": "Progression model: XP/stat curves, enemy stats, gold, soft caps.", "input": "./tools/balance_model.input.json" },
+      { "name": "action_door", "description": "Single mutation path for game state actions.", "input": "./tools/action_door.input.json" },
+      { "name": "scaffold", "description": "List or write game-agnostic scaffold module packs.", "input": "./tools/scaffold.input.json" },
+      { "name": "export_data", "description": "Convert any JSON data to json, csv, tsv, markdown, typescript, yaml, sql, or json-schema.", "input": "./tools/export_data.input.json" },
+      { "name": "cdb_npc_define", "description": "Define NPC with disposition slider, faction, role, dialogue.", "input": "./tools/cdb_npc_define.input.json" },
+      { "name": "cdb_bestiary_attach", "description": "Attach BIO-* combat profile to hostile NPC.", "input": "./tools/cdb_bestiary_attach.input.json" },
+      { "name": "cdb_spawn_pool_define", "description": "Define weighted spawn pool with threat costs.", "input": "./tools/cdb_spawn_pool_define.input.json" },
+      { "name": "cdb_item_define", "description": "Define ITM-* item.", "input": "./tools/cdb_item_define.input.json" },
+      { "name": "cdb_item_query", "description": "Query items by filters.", "input": "./tools/cdb_item_query.input.json" },
+      { "name": "cdb_item_upgrade_path", "description": "Compute item upgrade path.", "input": "./tools/cdb_item_upgrade_path.input.json" },
+      { "name": "cdb_recipe_define", "description": "Define RCP-* crafting recipe.", "input": "./tools/cdb_recipe_define.input.json" },
+      { "name": "cdb_station_tier_define", "description": "Define CRF-* station tier.", "input": "./tools/cdb_station_tier_define.input.json" },
+      { "name": "cdb_crafting_simulate", "description": "Simulate crafting progression.", "input": "./tools/cdb_crafting_simulate.input.json" },
+      { "name": "cdb_quest_define", "description": "Define quest DAG.", "input": "./tools/cdb_quest_define.input.json" },
+      { "name": "cdb_quest_verify_export", "description": "Verify quest DAG.", "input": "./tools/cdb_quest_verify_export.input.json" },
+      { "name": "cdb_achievement_define", "description": "Define achievement.", "input": "./tools/cdb_achievement_define.input.json" },
+      { "name": "cdb_save_schema_define", "description": "Define save schema.", "input": "./tools/cdb_save_schema_define.input.json" },
+      { "name": "cdb_save_migrate_check", "description": "Check save migration.", "input": "./tools/cdb_save_migrate_check.input.json" },
+      { "name": "cdb_loc_define", "description": "Define localization entry.", "input": "./tools/cdb_loc_define.input.json" },
+      { "name": "cdb_loc_coverage", "description": "Audit localization coverage.", "input": "./tools/cdb_loc_coverage.input.json" },
+      { "name": "cdb_event_define", "description": "Define telemetry event.", "input": "./tools/cdb_event_define.input.json" },
+      { "name": "cdb_event_lint", "description": "Lint telemetry events.", "input": "./tools/cdb_event_lint.input.json" },
+      { "name": "cdb_encounter_compose", "description": "Compose encounter waves.", "input": "./tools/cdb_encounter_compose.input.json" },
+      { "name": "cdb_scaffold_archetype", "description": "Scaffold archetype bundle.", "input": "./tools/cdb_scaffold_archetype.input.json" }
+    ]
+  },
+  "examples": [
+    "Generate 5 rare items with seed 42",
+    "Compute a balance table for levels 1-20",
+    "Write a scaffold pack"
+  ],
+  "beta": true
+}

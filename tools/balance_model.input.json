@@ -1,0 +1,14 @@
+{
+  "type": "object",
+  "properties": {
+    "op": { "type": "string", "enum": ["totalXpForLevel", "xpToNext", "levelFromXp", "statAt", "enemyStat", "goldReward", "statBreakdown", "describe", "statBalancer"], "default": "describe" },
+    "config": { "type": "object" },
+    "level": { "type": "number" },
+    "totalXp": { "type": "number" },
+    "statId": { "type": "string" },
+    "tier": { "type": "string" },
+    "kind": { "type": "string" },
+    "rarity": { "type": "string" },
+    "maxLevel": { "type": "number" }
+  }
+}

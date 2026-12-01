@@ -1,0 +1,18 @@
+{
+  "type": "object",
+  "properties": {
+    "requiredLocales": {
+      "type": "array"
+    },
+    "entries": {
+      "type": "array"
+    },
+    "localization": {
+      "type": "object"
+    },
+    "bundleName": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

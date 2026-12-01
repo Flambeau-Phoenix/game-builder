@@ -1,0 +1,48 @@
+{
+  "type": "object",
+  "properties": {
+    "npcId": {
+      "type": "string"
+    },
+    "entityId": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "faction": {
+      "type": "string"
+    },
+    "role": {
+      "type": "string"
+    },
+    "dialogue": {
+      "type": "string"
+    },
+    "disposition": {
+      "type": "number"
+    },
+    "roleTags": {
+      "type": "array"
+    },
+    "bestiaryId": {
+      "type": "string"
+    },
+    "vendorInventoryIds": {
+      "type": "array"
+    },
+    "stationId": {
+      "type": "string"
+    },
+    "questIds": {
+      "type": "array"
+    },
+    "barkLocKeys": {
+      "type": "array"
+    },
+    "bundleName": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

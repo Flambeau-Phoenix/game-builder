@@ -1,0 +1,13 @@
+{
+  "type": "object",
+  "properties": {
+    "type": { "type": "string", "enum": ["combat.resolve", "inventory.pickup", "quest.accept", "session.reset"], "default": "combat.resolve" },
+    "seed": { "type": "number" },
+    "state": { "type": "object" },
+    "damage": { "type": "number" },
+    "item": { "type": "object" },
+    "questId": { "type": "string" },
+    "questTitle": { "type": "string" },
+    "target": { "type": "number" }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "type": "object",
+  "properties": {
+    "npcId": {
+      "type": "string"
+    },
+    "bioId": {
+      "type": "string"
+    },
+    "combatArchetype": {
+      "type": "string"
+    },
+    "baseHp": {
+      "type": "number"
+    },
+    "baseShield": {
+      "type": "number"
+    },
+    "baseDps": {
+      "type": "number"
+    },
+    "moveSpeed": {
+      "type": "number"
+    },
+    "telegraphProfile": {
+      "type": "object"
+    },
+    "weakpointMultiplier": {
+      "type": "number"
+    },
+    "lootTable": {
+      "type": "array"
+    },
+    "disposition": {
+      "type": "number"
+    },
+    "npc": {
+      "type": "object"
+    },
+    "bundleName": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

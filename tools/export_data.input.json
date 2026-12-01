@@ -1,0 +1,21 @@
+{
+  "type": "object",
+  "properties": {
+    "data": {},
+    "records": { "type": "array" },
+    "entries": { "type": "array" },
+    "rows": { "type": "array" },
+    "json": {},
+    "format": { "type": "string", "enum": ["json", "csv", "tsv", "markdown", "typescript", "yaml", "sql", "json-schema"], "default": "json" },
+    "to": { "type": "string", "enum": ["json", "csv", "tsv", "markdown", "typescript", "yaml", "sql", "json-schema"] },
+    "columns": { "type": "array" },
+    "typeName": { "type": "string" },
+    "type": { "type": "string" },
+    "exportName": { "type": "string" },
+    "name": { "type": "string" },
+    "tableName": { "type": "string" },
+    "table": { "type": "string" },
+    "title": { "type": "string" },
+    "schema": {}
+  }
+}

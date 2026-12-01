@@ -1,0 +1,14 @@
+{
+  "type": "object",
+  "properties": {
+    "data": {},
+    "records": { "type": "array" },
+    "format": { "type": "string", "enum": ["json", "csv", "tsv", "markdown", "typescript", "yaml", "sql", "json-schema"], "default": "json" },
+    "columns": { "type": "array" },
+    "typeName": { "type": "string" },
+    "exportName": { "type": "string" },
+    "tableName": { "type": "string" },
+    "title": { "type": "string" },
+    "schema": {}
+  }
+}

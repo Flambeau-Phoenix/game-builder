@@ -1,0 +1,27 @@
+{
+    "name":  "@flambeau-phoenix/game-builder",
+    "version":  "1.2.0",
+    "description":  "Game-agnostic game design builder plugin for OhMyGame.",
+    "type":  "module",
+    "scripts":  {
+                    "test":  "node --test",
+                    "check":  "node scripts/check.mjs"
+                },
+    "files":  [
+                  ".ohmygame-plugin",
+                  "native",
+                  "tools",
+                  "skills",
+                  "panels",
+                  "assets",
+                  "locales",
+                  "templates",
+                  "README.md",
+                  "LICENSE",
+                  "CHANGELOG.md"
+              ],
+    "repository":  {
+                       "type":  "git",
+                       "url":  "https://github.com/Flambeau-Phoenix/game-builder.git"
+                   }
+}

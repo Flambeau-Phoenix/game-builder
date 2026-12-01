@@ -1,0 +1,22 @@
+{
+  "type": "object",
+  "properties": {
+    "op": { "type": "string", "enum": ["validate", "craft", "gather", "xp", "discover", "filter", "chance", "export"], "default": "validate" },
+    "format": { "type": "string", "enum": ["json", "csv", "tsv", "markdown", "typescript", "yaml", "sql", "json-schema"] },
+    "recipe": { "type": "object" },
+    "recipes": { "type": "array" },
+    "skillLevel": { "type": "number" },
+    "materials": { "type": "object" },
+    "seed": {},
+    "tier": { "type": "string" },
+    "count": { "type": "number" },
+    "xp": { "type": "number" },
+    "level": { "type": "number" },
+    "state": { "type": "object" },
+    "recipeId": { "type": "string" },
+    "method": { "type": "string", "enum": ["found", "learned", "fragment"] },
+    "maxDifficulty": { "type": "number" },
+    "discoveredOnly": { "type": "boolean" },
+    "difficulty": { "type": "number" }
+  }
+}

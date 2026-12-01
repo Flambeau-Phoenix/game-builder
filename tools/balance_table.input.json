@@ -1,0 +1,11 @@
+{
+  "type": "object",
+  "properties": {
+    "format": { "type": "string", "enum": ["csv", "tsv", "json", "markdown", "typescript"], "default": "json" },
+    "columns": { "type": "array" },
+    "curveOverrides": { "type": "object" },
+    "params": { "type": "object" },
+    "autoFit": { "type": "boolean" },
+    "autoFitLevel": { "type": "number" }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "type": "object",
+  "properties": {
+    "itemId": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string"
+    },
+    "rarity": {
+      "type": "string"
+    },
+    "tier": {
+      "type": "number"
+    },
+    "maxStack": {
+      "type": "number"
+    },
+    "baseValue": {
+      "type": "number"
+    },
+    "currencyResId": {
+      "type": "string"
+    },
+    "stats": {
+      "type": "object"
+    },
+    "affixes": {
+      "type": "array"
+    },
+    "socketSlots": {
+      "type": "number"
+    },
+    "assetId": {
+      "type": "string"
+    },
+    "bundleName": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

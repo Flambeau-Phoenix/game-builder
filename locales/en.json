@@ -1,0 +1,8 @@
+{
+  "plugin.name": "Game Builder",
+  "plugin.description": "Game-agnostic game design builder: Item Forge, Crafting Hall, Codex, Balance, Action Doors, scaffolding, design packet templates, genre guides.",
+  "panel.title": "Game Builder",
+  "command.open": "Open Game Builder",
+  "command.scaffold-write": "Write scaffold pack (Game Builder)",
+  "command.export-data": "Export data (Game Builder)"
+}

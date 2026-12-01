@@ -1,0 +1,21 @@
+{
+  "type": "object",
+  "properties": {
+    "saveId": {
+      "type": "string"
+    },
+    "schemaVersion": {
+      "type": "number"
+    },
+    "previousSaveId": {
+      "type": "string"
+    },
+    "fields": {
+      "type": "array"
+    },
+    "bundleName": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}
